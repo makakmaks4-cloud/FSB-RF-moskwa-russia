@@ -1,0 +1,86 @@
+<div class="rank-group green">🟩 Младший Состав</div>
+<table class="green">
+  <tr><td><span class="rank-number">『 8 』</span> Старший Прапорщик</td></tr>
+  <tr><td><span class="rank-number">『 7 』</span> Прапорщик</td></tr>
+  <tr><td><span class="rank-number">『 6 』</span> Старшина</td></tr>
+  <tr><td><span class="rank-number">『 5 』</span> Старший Сержант</td></tr>
+  <tr><td><span class="rank-number">『 5 』</span> Старший Сержант</td></tr>
+  <tr><td><span class="rank-number">『 4 』</span> Сержант</td></tr>
+  <tr><td><span class="rank-number">『 3 』</span> Младший Сержант</td></tr>
+</table>
+
+<div class="rank-group purple">🟪 Офицерский Состав</div>
+<table class="purple">
+  <tr><td><span class="rank-number">『 12 』</span> Капитан</td></tr>
+  <tr><td><span class="rank-number">『 11 』</span> Старший Лейтенант</td></tr>
+  <tr><td><span class="rank-number">『 10 』</span> Лейтенант</td></tr>
+  <tr><td><span class="rank-number">『 9 』</span> Младший Лейтенант</td></tr>
+</table>
+
+<div class="rank-group orange">🟧 Старший Офицерский Состав</div>
+<table class="orange">
+  <tr><td><span class="rank-number">『 15 』</span> Полковник</td></tr>
+  <tr><td><span class="rank-number">『 14 』</span> Подполковник</td></tr>
+  <tr><td><span class="rank-number">『 13 』</span> Майор</td></tr>
+</table>
+
+<div class="rank-group black">⬛️ Генеральский Состав</div>
+<table class="black">
+  <tr><td><span class="rank-number">『 18 』</span> Генерал - Полковник</td></tr>
+  <tr><td><span class="rank-number">『 17 』</span> Генерал-Лейтенант</td></tr>
+  <tr><td><span class="rank-number">『 16 』</span> Генерал-Майор</td></tr>
+</table>
+
+<script>
+  // Вставь сюда свой Discord Webhook URL
+  const webhookURL = "https://discord.com/api/webhooks/ВАШ_ВЕБХУК_ЗДЕСЬ";
+
+  document.getElementById('fsbForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = e.target;
+
+    // Сбор данных из формы (без файла — файлы нельзя отправить в webhook напрямую через fetch)
+    // Можно передавать ссылку на файл, если загрузить на сервер отдельно
+    const fields = [
+      { name: "Никнейм Roblox", value: form.nick.value  "не указано", inline: true },
+      { name: "Возраст", value: form.age.value  "не указано", inline: true },
+      { name: "Активность в игре", value: form.activity.value  "не указано" },
+      { name: "Почему ФСБ", value: form.motivation.value  "не указано" },
+      { name: "Опыт RP", value: form.rp_exp.value  "не указано" },
+      { name: "Вредные привычки", value: form.bad_habits.value  "не указано" },
+      { name: "Ссылка на профиль Roblox", value: form.profile.value  "не указано" },
+      { name: "Готовность к дисциплине", value: form.discipline.value  "не указано" },
+      { name: "Дополнительно", value: form.additional.value || "нет" }
+    ];
+
+    const data = {
+      content: null,
+      embeds: [{
+        title: "Новая анкета в ФСБ",
+        description: Анкета отправлена админу Discord: dedyshka_retemasik,
+        color: 3066993,
+        fields: fields,
+        footer: { text: "Отправлено с сайта РП ФСБ" },
+        timestamp: new Date()
+      }]
+    };
+
+    fetch(webhookURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).then(resp => {
+      if (resp.ok) {
+        alert("Анкета успешно отправлена! Спасибо.");
+        form.reset();
+      } else {
+        alert("Ошибка при отправке анкеты. Попробуйте позже.");
+      }
+    }).catch(() => {
+      alert("Ошибка сети. Проверьте подключение.");
+    });
+  });
+</script>
+
+</body>
+</html>
